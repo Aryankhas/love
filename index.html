@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Update</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    color: lime;
+    font-family: monospace;
+    text-align: center;
+    padding: 20px;
+  }
+
+  #loading {
+    font-size: 18px;
+  }
+
+  #progress {
+    margin-top: 20px;
+    font-size: 22px;
+  }
+
+  #prank {
+    display: none;
+    color: red;
+    font-size: 20px;
+  }
+
+  /* 📱 Mobile responsive */
+  @media (min-width: 768px) {
+    #loading { font-size: 24px; }
+    #prank { font-size: 28px; }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+  Sending Your Personal Data To Admin ......<br>
+  Please wait...
+  <div id="progress">0%</div>
+</div>
+
+<div id="prank">
+  😂 APRIL FOOL 😂<br><br>
+  अरुको जिन्दगीमा नझाकउ जथाभाबी लिंक क्लिक नगरौं ।<br>
+  साइबर अपराधबाट बचौं 🙏
+</div>
+
+<script>
+  let progress = 0;
+  let interval = setInterval(() => {
+    progress++;
+    document.getElementById("progress").innerText = progress + "%";
+
+    if (progress >= 100) {
+      clearInterval(interval);
+
+      setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("prank").style.display = "block";
+      }, 500); // small delay after 100%
+    }
+  }, 60); // 100 steps in ~6 seconds
+</script>
+
+</body>
+</html>
